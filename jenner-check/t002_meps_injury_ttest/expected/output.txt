@@ -1,0 +1,382 @@
+                                         LIST OF VARIABLES IN TEST SAS DATASET     07:34 Monday, December 28, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TEST              Observations          30
+                          Member Type          DATA                   Variables             3
+                          Engine               PARQUET                Indexes               0
+                          Created              12/28/2026 07:34:18    Observation Length    24
+                          Last Modified        12/28/2026 07:34:18    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    338
+Filename            /tmp/work/r_29bbff842f8d490ba8e11ccd0fb373dc/work/50e5c5e0-9461-4d40-af6b-93a8cecc363c/test.parquet
+Release Created     1.5.150
+Host Created        LINUX
+Inode Number        2044351
+Access Permission   rw-r--r--
+File Size (bytes)   2801
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    ICD10CDX    Char      8
+                                              1    INJURY      Num       8
+                                              3    PERWT17F    Num       8
+
+
+                                         LIST OF VARIABLES IN TEST SAS DATASET     07:34 Monday, December 28, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                                                                        Quartile
+        Variable            Mean          Median           Range         Std Dev        Variance           Range
+        --------------------------------------------------------------------------------------------------------
+        INJURY         1.7666667       2.0000000       1.0000000       0.4301831       0.1850575               0
+        PERWT17F         7200.95         6952.75         8195.90         2201.12      4844908.54         3584.60
+        --------------------------------------------------------------------------------------------------------
+
+
+                                       FIRST 20 OBSERVATIONS IN TEST SAS DATASET                                       3
+                                                                                   07:34 Monday, December 28, 2026
+
+                                         Obs    INJURY    ICD10CDX    PERWT17F
+
+                                           1       1        I10         5210.4
+                                           2       2        E78         8123.9
+                                           3       2        I10         4411.2
+                                           4       1        S52         6032.7
+                                           5       2        E78         7350.1
+                                           6       2        J45         9020.5
+                                           7       1        E78         3815.6
+                                           8       2        I10        10250.3
+                                           9       2        I10         6544.8
+                                          10       1        I10         7203.9
+                                          11       2        E78         5120.2
+                                          12       2        N39         8830.0
+                                          13       2        I10        12011.5
+                                          14       2        E78         4390.7
+                                          15       1        S82         5560.1
+                                          16       2        I10         9340.6
+                                          17       2        E78         6120.8
+                                          18       2        I10         7740.3
+                                          19       2        E78         8905.4
+                                          20       1        I10         4670.9
+
+
+                                       FIRST 20 OBSERVATIONS IN TEST SAS DATASET                                       4
+                                                                                   07:34 Monday, December 28, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              INJURY    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1           7       23.33             7        23.33
+                                   2          23       76.67            30       100.00
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  INJURY
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               1.76666667    Sum Observations            53
+                            Std Deviation      0.43018307    Variance            0.18505747
+                            Skewness           -1.3283381    Kurtosis            -0.2573203
+                            Uncorrected SS             99    Corrected SS        5.36666667
+                            Coeff Variation    24.3499849    Std Error Mean      0.07854032
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.766667     Std Deviation            0.43018
+                                 Median   2.000000     Variance                 0.18506
+                                 Mode     2.000000     Range                    1.00000
+                                                       Interquartile Range      0.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  22.49375    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max             2
+                                                 99%                  2
+                                                 95%                  2
+                                                 90%                  2
+                                                 75% Q3               2
+                                                 50% Median           2
+                                                 25% Q1               2
+                                                 10%                  1
+                                                 5%                   1
+                                                 1%                   1
+                                                 0% Min               1
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              1       27            2       25
+                                              1       20            2       26
+                                              1       15            2       28
+                                              1       10            2       29
+                                              1        7            2       30
+
+
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  EXPENSE
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               7200.95333    Sum Observations      216028.6
+                            Std Deviation      2201.11529    Variance            4844908.54
+                            Skewness           0.50212767    Kurtosis            -0.6189119
+                            Uncorrected SS     1696114215    Corrected SS         140502348
+                            Coeff Variation    30.5669984    Std Error Mean      401.866833
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     7200.953     Std Deviation               2201
+                                 Median   6952.750     Variance                 4844909
+                                 Mode         .        Range                       8196
+                                                       Interquartile Range         3585
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  17.91876    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       12011.50
+                                                99%            12011.50
+                                                95%            11120.90
+                                                90%            10570.50
+                                                75% Q3          8905.40
+                                                50% Median      6952.75
+                                                25% Q1          5320.80
+                                                10%             4541.05
+                                                5%              4390.70
+                                                1%              3815.60
+                                                0% Min          3815.60
+
+
+                                                  Extreme Observations
+ 
+                                       -----Lowest-----        -----Highest-----
+ 
+                                         Value      Obs           Value      Obs
+
+                                        3815.6        7          9560.3       25
+                                        4390.7       14         10250.3        8
+                                        4411.2        3         10890.7       22
+                                        4670.9       20         11120.9       28
+                                        4980.6       29         12011.5       13
+
+
+
+
+      Fitted Normal Distribution for EXPENSE
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        7200.953
+Std Dev     Sigma     2201.115
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.09047796   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.06011244   Pr > W-Sq     >0.250
+Anderson-Darling    A-Sq    0.39165433   Pr > A-Sq     >0.250
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0   3815.60000   2080.39345
+     5.0   4390.70000   3580.44086
+    10.0   4541.05000   4380.11058
+    25.0   5320.80000   5716.32363
+    50.0   6952.75000   7200.95333
+    75.0   8905.40000   8685.58304
+    90.0  10570.50000  10021.79608
+    95.0  11120.90000  10821.46581
+    99.0  12011.50000  12321.51322
+
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026     7
+
+------------------------------------------------------- INJURY=1 -------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : EXPENSE
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           7         5626.29         1198.66         3815.60         7203.90
+                           -----------------------------------------------------------------
+
+
+------------------------------------------------------- INJURY=2 -------------------------------------------------------
+
+                                              Analysis Variable : EXPENSE
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           23         7680.20         2228.35         4390.70        12011.50
+                           ------------------------------------------------------------------
+
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026     8
+
+                                                  The TTEST Procedure
+                                                   Variable:  EXPENSE
+
+                 INJURY      Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                                 7    5626.3    1198.7     453.1    3815.6    7203.9
+                 2                                23    7680.2    2228.4     464.6    4390.7   12011.5
+                 Diff (1-2)  Pooled                    -2053.9    2051.7     885.6                    
+                 Diff (1-2)  Satterthwaite             -2053.9               649.0                    
+
+                 INJURY      Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 1                            5626.3    4517.7    6734.9    1198.7     772.4    2639.5
+                 2                            7680.2    6716.6    8643.8    2228.4    1723.4    3153.9
+                 Diff (1-2)  Pooled          -2053.9   -3868.1    -239.8    2051.7    1628.2    2774.8
+                 Diff (1-2)  Satterthwaite   -2053.9   -3410.3    -697.5                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            28     -2.32    0.0279
+                                 Satterthwaite  Unequal      19.405     -3.16    0.0050
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        22         6      3.46    0.1286
+
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              DISEASE    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              E78              11       36.67            11        36.67
+                              I10              13       43.33            24        80.00
+                              J45               2        6.67            26        86.67
+                              N39               2        6.67            28        93.33
+                              S52               1        3.33            29        96.67
+                              S82               1        3.33            30       100.00
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              DISEASE    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              E78              11       45.83            11        45.83
+                              I10              13       54.17            24       100.00
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026    11
+
+----------------------------------------------------- DISEASE=E78 ------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : EXPENSE
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           11         6460.32         1874.56         3815.60         9560.30
+                           ------------------------------------------------------------------
+
+
+----------------------------------------------------- DISEASE=I10 ------------------------------------------------------
+
+                                              Analysis Variable : EXPENSE
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           13         7825.49         2635.73         4411.20        12011.50
+                           ------------------------------------------------------------------
+
+
+                                             SUMMARY OF EXPENSES VARIABLES         07:34 Monday, December 28, 2026    12
+
+                                                  The TTEST Procedure
+                                                   Variable:  EXPENSE
+
+                 DISEASE     Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 E78                              11    6460.3    1874.6     565.2    3815.6    9560.3
+                 I10                              13    7825.5    2635.7     731.0    4411.2   12011.5
+                 Diff (1-2)  Pooled                    -1365.2    2320.9     950.8                    
+                 Diff (1-2)  Satterthwaite             -1365.2               924.0                    
+
+                 DISEASE     Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 E78                          6460.3    5201.0    7719.7    1874.6    1309.8    3289.7
+                 I10                          7825.5    6232.7    9418.2    2635.7    1890.0    4350.9
+                 Diff (1-2)  Pooled          -1365.2   -3337.0     606.7    2320.9    1795.0    3284.9
+                 Diff (1-2)  Satterthwaite   -1365.2   -3284.4     554.1                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            22     -1.44    0.1651
+                                 Satterthwaite  Unequal      21.441     -1.48    0.1541
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        12        10      1.98    0.2888
+
