@@ -1,0 +1,36 @@
+                                                   The Jenner System               07:34 Monday, December 28, 2026     1
+
+                                                      TScore_    TScore_
+                                               Obs     before     after
+
+                                                 1      123        133
+                                                 2      135        136
+                                                 3      129        135
+                                                 4      117        137
+                                                 5      120        142
+                                                 6      138        135
+                                                 7      140        121
+                                                 8      145        147
+                                                 9      136        168
+                                                10      140        152
+                                                11      146        129
+                                                12      137        145
+
+
+                                                   The Jenner System               07:34 Monday, December 28, 2026     2
+
+                                                  The TTEST Procedure
+                                       Difference:  TScore_before - TScore_after
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     12   -6.1667   14.9535    4.3167  -32.0000   19.0000
+
+                                   Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                               --------  --------  --------  --------  --------  --------
+                                -6.1667  -15.6676    3.3343   14.9535   10.5930   25.3892
+
+                                                    DF   t Value  Pr > |t|
+                                              --------  --------  --------
+                                                    11     -1.43    0.1809
+

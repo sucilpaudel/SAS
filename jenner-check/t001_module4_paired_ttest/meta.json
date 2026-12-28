@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_module4_paired_ttest",
+  "source_file": "module 4 assignment.sas",
+  "source_blob_sha": "6c49c82f224e3cb5d350f3df6fd54b8f478c701a",
+  "source_commit": "20f147886c9befa3035cfb01f111869813722a20",
+  "notes": "Paired t-test on before/after tutoring scores from inline datalines; script unchanged from the repo file."
+}

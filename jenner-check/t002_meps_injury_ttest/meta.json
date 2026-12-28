@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_meps_injury_ttest",
+  "source_file": "Homework.sas",
+  "source_blob_sha": "dd2ea0b29b4b9400c5fa9d0741e4f14d14040214",
+  "source_commit": "20f147886c9befa3035cfb01f111869813722a20",
+  "notes": "MEPS homework analysis; the LIBNAME/PROC XCOPY import block was replaced by a 30-row mock H199 data step (INJURY, ICD10CDX, PERWT17F); every analysis step is unchanged."
+}

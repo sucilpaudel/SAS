@@ -1,0 +1,238 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *Mock stand-in for MEPS HC-199 (the original reads LIBNAME HOMEWORK via PROC XCOPY from a local .ssp file);
+5          DATA H199;
+6          INPUT INJURY ICD10CDX $ PERWT17F @@;
+7          DATALINES;
+13         ;
+14         RUN;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.H199 has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         *MAKING DATA INTO TEMPORARTY DATASET;
+17
+18         DATA TEST;
+19         SET H199;
+20         RUN;
+
+NOTE: There were 30 observations read from the data set WORK.H199.
+NOTE: The data set WORK.TEST has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         *THE FOLLOWING PROCEDURE IS TO KNOW ALL LIST OF VARIABLES IN THE DATASET;
+23         PROC CONTENTS DATA=TEST;   /*  112630 OBSERVATION AND 25 VARIABLES*/
+24         TITLE 'LIST OF VARIABLES IN TEST SAS DATASET';
+25          RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         *SUMMARY STATISTICS OF THE WHOLE DATASET;
+28
+29          PROC MEANS DATA=TEST MEAN MEDIAN  RANGE STD VAR QRANGE;
+30           RUN;
+NOTE: There were 30 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         *THIS STEP IS TO GET PRELIMINARY INFORMATION OF THE FIRST 20 ROWS;
+32
+33          PROC PRINT DATA=TEST (OBS=20);
+34          TITLE 'FIRST 20 OBSERVATIONS IN TEST SAS DATASET';
+35          RUN;
+
+NOTE: There were 20 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         *=====================================================================;
+37          *I AM INTERESTED TO SEE THE RELATIONSHIP BETWEEN INJURY AND EXPENSES;
+38          *RENAMING OF THE EXPENSE RELATED VARIABLE;
+39          *====================================================================;
+40         DATA TEST1;
+41         SET TEST;
+42         EXPENSE=PERWT17F;
+43         KEEP EXPENSE INJURY;
+44         RUN;
+
+NOTE: There were 30 observations read from the data set WORK.TEST.
+NOTE: The data set WORK.TEST1 has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45         *FREQUENCY TABLE OF THE INJURY VARIABLE;
+46         PROC FREQ DATA=TEST1;
+47         TABLE INJURY;
+48         RUN;
+NOTE: There were 30 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49         *THE FOLLOWING UNIVARIATE PROCEDURE PROCEDUES THE HISTOGRAM;
+50
+51         TITLE 'SUMMARY OF EXPENSES VARIABLES';
+52          PROC UNIVARIATE DATA = TEST1 ;
+53         HISTOGRAM EXPENSE / NORMAL; RUN;
+NOTE: There were 30 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+54
+55         *THIS STEP IS TO SORT DATA BY INJURY CATEGORY;
+56         PROC SORT DATA=TEST1;
+57         BY INJURY;
+58         RUN;
+NOTE: There were 30 observations read from the data set WORK.TEST1.
+NOTE: The data set WORK.TEST1 has 30 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         * THE FOLLOWING IS THE SUMMARY STATISTICS OF EXPENSES VARIABLES GROUP BY INJURY;
+60         PROC MEANS DATA = TEST1; VAR EXPENSE; BY INJURY;
+61         RUN;
+NOTE: There were 30 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         *TWO SAMPLE T-TEST;
+64         *NULL HYPOTHESIS: MEAN EXPENDITURE FOR CONDITION DUE TO INJURY (INJURY=1) EQUALS TO MEAN
+65         EXPENDITURE FOR CONDITION WITHOUT INJURY (INJURY=2);
+66         *ALTERNATE HYPOTHESIS: MEAN EXPENDITURE ARE DIFFERENT;
+67         ODS GRAPHICS ON;
+NOTE: ODS Graphics is ON (format=SVG).
+68         PROC TTEST DATA=TEST1;
+69              CLASS INJURY;
+70              VAR EXPENSE;
+71              RUN;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+72         ODS GRAPHICS OFF;
+NOTE: ODS Graphics is OFF.
+73         *BASED ON T-TEST, WE FAIL TO REJECT NULL HYPOTHESIS. THIS IMPLIES THAT MEAN EXPENDITURE FOR
+74         CONDITION WITH INJURY AND WITHOUR INJURY ARE EQUAL;
+75
+76         *=========================================================================================;
+77         * IN THE FOLLOWING CODE, I AM INTERESTED TO LOOK RELATIONSHIP OF EXPENSES WITH DISEASE CONDITION;
+78         *=======================================================================================;
+79          DATA CHECK1;
+80          SET TEST;
+81          DISEASE=ICD10CDX;
+82         RUN;
+
+NOTE: There were 30 observations read from the data set WORK.TEST.
+NOTE: The data set WORK.CHECK1 has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         PROC FREQ DATA=CHECK1;
+85         TABLE DISEASE;
+86         RUN;
+NOTE: There were 30 observations read from the data set WORK.CHECK1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87         *BASED ON THE FREQUENCY TABLE I10 AND E78 HAS HIGHER PERCENTAGE;
+88         *NOW I AM TAKING ONLY CONDITION OF I10 AND E78 TO SEE THE RELATIONSHIP WITH EXPENSES;
+89
+90         DATA CHECK2;
+91         SET CHECK1;
+92         EXPENSE=PERWT17F;
+93         IF DISEASE IN ('I10','E78');
+94         KEEP EXPENSE DISEASE ;
+95         RUN;
+
+NOTE: There were 30 observations read from the data set WORK.CHECK1.
+NOTE: The data set WORK.CHECK2 has 24 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96         *FREQUENCY TABLE OF DISEASE TAKING I10 AND E78;
+97         PROC FREQ DATA=CHECK2;
+98         TABLE DISEASE;
+99         RUN;
+NOTE: There were 24 observations read from the data set WORK.CHECK2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100        *SORING OF THE DATA;
+101        PROC SORT DATA=CHECK2;
+102        BY DISEASE;
+103        RUN;
+NOTE: There were 24 observations read from the data set WORK.CHECK2.
+NOTE: The data set WORK.CHECK2 has 24 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104        *SUMMARY STATISTICS OF EXPENSE VARIABLE BY DISEASE CATEGORY;
+105
+106        PROC MEANS DATA = CHECK2; VAR EXPENSE; BY DISEASE;
+107        RUN;
+NOTE: There were 24 observations read from the data set WORK.CHECK2.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /*BASED ON FREQUENCY TABLE I10 AND E78 HAS HIGHER PERCENTAGE SO I WANT TO CHECK THEIR EXPENDITURE*/
+110
+111        /*NULL HYPOTHESIS: MEAN EXPENDITURE FOR I10 EQUALS TO MEAN EXPENDITURE FOR E78*/
+112        /*ALTERNATE HYPOTHESIS: THERE IS DIFFERENCE*/
+113        ODS GRAPHICS ON;
+NOTE: ODS Graphics is ON (format=SVG).
+114        PROC TTEST DATA=CHECK2;
+115        CLASS DISEASE;
+116        VAR EXPENSE;
+117        RUN;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+118        ODS GRAPHICS OFF;
+NOTE: ODS Graphics is OFF.
+119        */*BASED ON PULL T-TEST, WE REJECT NULL HYPOTHESIS.
+120         THERE IS DIFFERENCE IN MEAN EXPENDITURE FOR I10 AND E78 */
